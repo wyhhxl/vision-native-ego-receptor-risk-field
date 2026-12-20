@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+
+# Local datasets and generated runtime output
+carla_dataset/
+data/
+outputs/
+logs/
+runs/
+checkpoints/
+*.log
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Keep model checkpoints in Git LFS rather than regular Git objects.
+# Uncomment the next line if checkpoints should not be published at all.
+# weights/
+
