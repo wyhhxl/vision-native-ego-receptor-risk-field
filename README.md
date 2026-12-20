@@ -1,12 +1,12 @@
 # Vision-Native Ego-Receptor Risk Field (VN-ERRF)
 
-Code, trained-model artifacts, evaluation data, and supplementary figures for Vision-Native Ego-Receptor Risk Field (VN-ERRF), a CARLA-based risk-field modeling and risk-aware cut-in planning project.
+Code, trained-model artifacts, and tabular evaluation results for Vision-Native Ego-Receptor Risk Field (VN-ERRF), a CARLA-based risk-field modeling and risk-aware cut-in planning project.
 
 ## Contents
 
 - Python source files for CARLA data collection, BEV semantic processing, risk-field generation, model training, and visualization.
 - `weights/`: trained PyTorch checkpoints, including ablation variants.
-- `Fig6.Training process/` through `Fig14.Coverage and spatial cost of four kinematic envelopes/`: supplementary figures and the CSV files used to generate them.
+- `Fig6.Training process/` through `Fig14.Coverage and spatial cost of four kinematic envelopes/`: CSV evaluation results corresponding to the paper's experiments. Image files are not included in this repository.
 
 ## Requirements
 
@@ -30,13 +30,15 @@ Install the Python dependencies in your environment, then make sure the CARLA Py
 ├── visualization.py                # Visualization utilities
 ├── config.py                       # Runtime and model configuration
 ├── weights/                        # Git LFS model checkpoints
-└── Fig*/                           # Supplementary figures and evaluation CSV files
+└── Fig*/                           # Evaluation CSV files, organized by paper figure number
 ```
 
 ## Typical workflow
 
 1. Start a CARLA server on the configured host and port.
+
 2. Prepare the dataset path expected by `config.py` (`./carla_dataset` for the main runtime; training code may use a sibling `carla_dataset` directory).
+
 3. Run data collection and risk-field generation:
 
    ```bash
@@ -49,7 +51,7 @@ Install the Python dependencies in your environment, then make sure the CARLA Py
    python train_fast.py
    ```
 
-5. Use `visualization.py` and the supplementary CSV files to reproduce or inspect the reported results.
+5. Use `visualization.py` and the evaluation CSV files to reproduce or inspect the reported numerical results. This repository intentionally excludes image files.
 
 Review the paths and experiment settings in `config.py` before running a new experiment. The repository currently contains result artifacts and checkpoints; it does not include the full CARLA dataset.
 
@@ -68,7 +70,7 @@ If the checkpoints are not intended for public release, remove them from the rep
 
 - CARLA version, random seeds, GPU/CUDA version, and dataset preprocessing settings should be recorded for each experiment.
 - Paths are currently configured for a local CARLA workflow and may need adjustment on another machine.
-- The supplementary CSV files are included alongside the corresponding figure directories to make result inspection easier.
+- Evaluation CSV files are grouped in directories named by the corresponding paper figure number; the directories contain tabular data only.
 
 ## License
 
