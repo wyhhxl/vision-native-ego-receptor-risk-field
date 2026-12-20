@@ -55,16 +55,6 @@ Install the Python dependencies in your environment, then make sure the CARLA Py
 
 Review the paths and experiment settings in `config.py` before running a new experiment. The repository currently contains result artifacts and checkpoints; it does not include the full CARLA dataset.
 
-## Model checkpoints
-
-The files under `weights/` are tracked with Git LFS because each checkpoint is larger than GitHub's 100 MB regular-file limit. Install Git LFS before cloning or pushing this repository:
-
-```bash
-git lfs install
-git lfs pull
-```
-
-If the checkpoints are not intended for public release, remove them from the repository and publish them through a separate artifact/release link instead.
 
 ## Reproducibility notes
 
